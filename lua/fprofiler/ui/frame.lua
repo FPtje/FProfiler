@@ -132,6 +132,8 @@ function TIMERPANEL:Init()
         if formattedTime == self.formattedTime then return end
 
         self:SetText(formattedTime)
+        self:SizeToContents()
+
         self.formattedTime = formattedTime
     end
 end
