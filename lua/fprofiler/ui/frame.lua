@@ -120,19 +120,19 @@ function TIMERPANEL:Init()
     self.counter = vgui.Create("DLabel", self)
     self.counter:SetDark(true)
     self.counter:SetText("00:00:00")
-    self.counter:SizeToContents()
-    self.counter:Dock(RIGHT)
+    self.counter:SetWide(self.timeLabel:GetWide())
+    self.counter:SetContentAlignment(6)
+    self.counter:Dock(FILL)
 
     function self.counter:Think()
         local recordTime, sessionStart = FProfiler.UI.getCurrentRealmValue("recordTime"), FProfiler.UI.getCurrentRealmValue("sessionStart")
 
         local totalTime = recordTime + (sessionStart and (CurTime() - sessionStart) or 0)
-        local formattedTime = string.FormattedTime(totalTime, "%02i:%02i:%02i")
+        local formattedTime = string.format("%02d:%02d:%02d", math.floor(totalTime / 60), math.floor(totalTime % 60), math.floor(totalTime * 100) % 100)
 
         if formattedTime == self.formattedTime then return end
 
         self:SetText(formattedTime)
-        self:SizeToContents()
 
         self.formattedTime = formattedTime
     end
