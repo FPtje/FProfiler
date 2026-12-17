@@ -120,7 +120,6 @@ function TIMERPANEL:Init()
     self.counter = vgui.Create("DLabel", self)
     self.counter:SetDark(true)
     self.counter:SetText("00:00:00")
-    self.counter:SetWide(self.timeLabel:GetWide())
     self.counter:SetContentAlignment(6)
     self.counter:Dock(FILL)
 
